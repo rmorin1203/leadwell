@@ -62,47 +62,7 @@ export default function Module() {
         </div>
       </header>
 
-      <section aria-labelledby="steps-heading" className="mb-8">
-        <h2 id="steps-heading" className="mb-1 text-lg font-bold">Module steps</h2>
-        <p className="mb-4 text-sm text-slate-600">Complete all four steps to finish the module. You can take them in any order.</p>
-        <ol className="grid gap-4 md:grid-cols-2">
-          {steps.map((s, i) => {
-            const Icon = STEP_ICONS[s.id];
-            const c = stepCopy[s.id];
-            const isResume = (s.id === 'practice' || s.id === 'assessment') && resumable === s.id;
-            return (
-              <Card as="li" key={s.id} className={cx('flex flex-col p-5', s.done && 'border-teal-200')}>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className={cx('grid h-10 w-10 shrink-0 place-items-center rounded-xl', s.done ? 'bg-teal-600 text-white' : 'bg-teal-50 text-teal-700')}>
-                      <Icon size={20} aria-hidden />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Step {i + 1}: {s.label}</p>
-                      <h3 className="text-base font-bold">{c.title}</h3>
-                    </div>
-                  </div>
-                  {s.done ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800"><CheckCircle2 size={13} aria-hidden /> Done</span>
-                  ) : (
-                    <span className="shrink-0 text-xs text-slate-500">{c.minutes} min</span>
-                  )}
-                </div>
-                <p className="mt-3 text-sm text-slate-600">{c.text}</p>
-                {s.detail && <p className="mt-2 text-xs font-medium text-navy-800">{s.detail}</p>}
-                <div className="mt-auto pt-4">
-                  <LinkButton to={stepPath(scenario.id, s.id)} variant={s.done ? 'secondary' : 'primary'} className="w-full sm:w-auto">
-                    {isResume ? 'Resume where you left off' : s.done ? (s.id === 'reflection' ? 'Add another reflection' : s.id === 'lesson' ? 'Review lesson' : 'Run it again') : 'Start'}
-                    <ArrowRight size={16} aria-hidden />
-                  </LinkButton>
-                </div>
-              </Card>
-            );
-          })}
-        </ol>
-      </section>
-
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="mb-8 grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card as="section" className="p-6" aria-labelledby="situation">
             <h2 id="situation" className="mb-3 text-lg font-bold">The situation</h2>
@@ -147,6 +107,46 @@ export default function Module() {
           </ol>
         </Card>
       </div>
+
+      <section aria-labelledby="steps-heading">
+        <h2 id="steps-heading" className="mb-1 text-lg font-bold">Module steps</h2>
+        <p className="mb-4 text-sm text-slate-600">Complete all four steps to finish the module. You can take them in any order.</p>
+        <ol className="grid gap-4 md:grid-cols-2">
+          {steps.map((s, i) => {
+            const Icon = STEP_ICONS[s.id];
+            const c = stepCopy[s.id];
+            const isResume = (s.id === 'practice' || s.id === 'assessment') && resumable === s.id;
+            return (
+              <Card as="li" key={s.id} className={cx('flex flex-col p-5', s.done && 'border-teal-200')}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className={cx('grid h-10 w-10 shrink-0 place-items-center rounded-xl', s.done ? 'bg-teal-600 text-white' : 'bg-teal-50 text-teal-700')}>
+                      <Icon size={20} aria-hidden />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Step {i + 1}: {s.label}</p>
+                      <h3 className="text-base font-bold">{c.title}</h3>
+                    </div>
+                  </div>
+                  {s.done ? (
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800"><CheckCircle2 size={13} aria-hidden /> Done</span>
+                  ) : (
+                    <span className="shrink-0 text-xs text-slate-500">{c.minutes} min</span>
+                  )}
+                </div>
+                <p className="mt-3 text-sm text-slate-600">{c.text}</p>
+                {s.detail && <p className="mt-2 text-xs font-medium text-navy-800">{s.detail}</p>}
+                <div className="mt-auto pt-4">
+                  <LinkButton to={stepPath(scenario.id, s.id)} variant={s.done ? 'secondary' : 'primary'} className="w-full sm:w-auto">
+                    {isResume ? 'Resume where you left off' : s.done ? (s.id === 'reflection' ? 'Add another reflection' : s.id === 'lesson' ? 'Review lesson' : 'Run it again') : 'Start'}
+                    <ArrowRight size={16} aria-hidden />
+                  </LinkButton>
+                </div>
+              </Card>
+            );
+          })}
+        </ol>
+      </section>
     </div>
   );
 }
