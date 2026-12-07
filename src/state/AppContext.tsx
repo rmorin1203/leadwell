@@ -33,8 +33,8 @@ const Ctx = createContext<AppState | null>(null);
 
 const defaultProfile = (): LearnerProfile => ({
   id: 'demo-learner',
-  name: 'Alex Rivera',
-  role: 'Team Lead (newly promoted)',
+  name: 'Demo learner',
+  role: '',
   createdAt: new Date().toISOString(),
 });
 

@@ -1,4 +1,4 @@
-import { Award, BookOpen, Check, LayoutDashboard, Library, Menu, UserRound, X } from 'lucide-react';
+import { Award, BookOpen, Check, LayoutDashboard, Library, Menu, X } from 'lucide-react';
 import { moduleNumber } from '../data';
 import { courseProgress } from '../engine/course';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -80,21 +80,6 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function UserChip() {
-  const { profile } = useApp();
-  return (
-    <div className="flex items-center gap-3 px-1">
-      <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-sand-200 text-sm font-semibold text-navy-900">
-        <UserRound size={18} />
-      </span>
-      <div className="min-w-0 leading-tight">
-        <p className="truncate text-sm font-semibold text-white">{profile.name}</p>
-        <p className="truncate text-xs text-slate-400">{profile.role}</p>
-      </div>
-    </div>
-  );
-}
-
 export function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
@@ -116,7 +101,6 @@ export function Layout({ children }: { children: ReactNode }) {
       <div className="flex-1 overflow-y-auto">
         <NavItems onNavigate={() => setOpen(false)} />
       </div>
-      <UserChip />
     </div>
   );
 

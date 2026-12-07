@@ -20,7 +20,7 @@ const COURSE_OUTCOMES = [
 ];
 
 export default function Dashboard() {
-  const { profile, attempts, reflections, lessons, loadSampleHistory, resetDemo } = useApp();
+  const { attempts, reflections, lessons, loadSampleHistory, resetDemo } = useApp();
   const records = { attempts, reflections, lessons };
   const course = courseProgress(records);
   const completed = attempts.filter((a) => a.completedAt);
@@ -65,7 +65,7 @@ export default function Dashboard() {
       <section className="hero-gradient relative overflow-hidden rounded-3xl p-6 text-white shadow-lift sm:p-10" aria-labelledby="course-title">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <p className="mb-2 text-sm font-medium text-teal-200">Welcome{started ? ' back' : ''}, {profile.name.split(' ')[0]}</p>
+            <p className="mb-2 text-sm font-medium text-teal-200">Welcome{started ? ' back' : ''}</p>
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-teal-300">Interactive course</p>
             <h1 id="course-title" className="mt-1 text-3xl font-extrabold sm:text-4xl">LeadWell: The Difficult Conversations Lab</h1>
             <p className="mt-3 text-[15px] leading-relaxed text-slate-200">

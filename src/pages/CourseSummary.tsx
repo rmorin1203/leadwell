@@ -9,7 +9,7 @@ import { competencyProfile } from '../engine/scoring';
 import { useApp } from '../state/AppContext';
 
 export default function CourseSummary() {
-  const { attempts, reflections, lessons, profile } = useApp();
+  const { attempts, reflections, lessons } = useApp();
   const course = courseProgress({ attempts, reflections, lessons });
   const completed = attempts.filter((a) => a.completedAt);
   const prof = competencyProfile(completed);
@@ -45,7 +45,7 @@ export default function CourseSummary() {
     <div className="space-y-6">
       <section className="hero-gradient rounded-3xl p-6 text-white shadow-lift sm:p-10" aria-labelledby="done-title">
         <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-teal-200"><Award size={16} aria-hidden /> Course complete</p>
-        <h1 id="done-title" className="text-3xl font-extrabold sm:text-4xl">Well done, {profile.name.split(' ')[0]}.</h1>
+        <h1 id="done-title" className="text-3xl font-extrabold sm:text-4xl">Well done.</h1>
         <p className="mt-3 max-w-2xl leading-relaxed text-slate-200">
           You've completed all {course.modules.length} modules of LeadWell: The Difficult Conversations Lab, including {lessons.length} lessons, {completed.filter((a) => a.mode === 'practice').length} practice conversations, {completed.filter((a) => a.mode === 'assessment').length} assessed conversations, and {reflections.length} reflections.
         </p>
