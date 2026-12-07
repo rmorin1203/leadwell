@@ -24,8 +24,8 @@ An interactive, self-paced leadership course for practicing the conversations mo
 | Coaching feedback after a practice decision | Interactive lesson: build SBI feedback |
 |---|---|
 | ![Practice conversation showing the five-part coaching feedback and rapport meter](docs/screenshots/simulator.png) | ![Lesson page with the Situation–Behavior–Impact model and a build-it-from-parts activity](docs/screenshots/lesson.png) |
-| **Module overview with step progress** | **Assessment results** |
-| ![Module page listing the four steps with their completion status](docs/screenshots/module.png) | ![Results page with outcome, overall score, and competency breakdown](docs/screenshots/results.png) |
+| **Module overview: situation and learning objectives** | **Assessment results** |
+| ![Module page showing the situation, background, and learning objectives above the four module steps](docs/screenshots/module.png) | ![Results page with outcome, overall score, and competency breakdown](docs/screenshots/results.png) |
 
 ## Built with
 
